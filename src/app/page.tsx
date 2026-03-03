@@ -472,33 +472,54 @@ export default function Home() {
                 </div>
               )}
 
-              {/* ── Word DNA ── */}
+              {/* ── Linguistic Insight ── */}
               {entry && (
                 <div className={`transition-all duration-500 ${vis(12)}`}>
-                  <div className="bg-zinc-900/60 rounded-xl p-5 border border-zinc-800">
-                    <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 mb-4 flex items-center gap-2">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-                      Word DNA
+                  <div className="bg-zinc-900/60 rounded-xl p-6 border border-zinc-800">
+                    <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-500 mb-5 flex items-center gap-2">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                      Linguistic Insight
                     </h3>
-                    <div className="grid grid-cols-3 gap-3">
-                      <div className="bg-zinc-800/60 rounded-lg p-3 text-center border border-zinc-700/40">
-                        <p className="text-2xl font-black text-zinc-200">{selectedWord?.length}</p>
-                        <p className="text-[10px] text-zinc-500 mt-1 uppercase tracking-wider">Letters</p>
+                    <div className="space-y-4">
+                      {/* Language Root */}
+                      {origin && (
+                        <div className="flex gap-3">
+                          <span className="text-amber-500/70 text-sm mt-0.5 shrink-0">Root</span>
+                          <p className="text-sm text-zinc-300 leading-relaxed">
+                            {origin.toLowerCase().includes("latin") ? "Latin origin — typically found in academic, legal, and scientific writing. Entered English through scholarly or ecclesiastical channels." :
+                             origin.toLowerCase().includes("greek") ? "Greek origin — common in philosophy, medicine, and the sciences. These words often carry precision and intellectual weight." :
+                             origin.toLowerCase().includes("french") || origin.toLowerCase().includes("anglo-french") ? "French origin — entered English after the Norman Conquest (1066). French-derived words tend to sound more formal and refined than their Germanic equivalents." :
+                             origin.toLowerCase().includes("german") || origin.toLowerCase().includes("dutch") ? "Germanic origin — part of English's oldest vocabulary layer. These words tend to feel earthier and more direct." :
+                             origin.toLowerCase().includes("old english") || origin.toLowerCase().includes("anglo-saxon") ? "Old English origin — among the most ancient words still in everyday use. Core vocabulary inherited from Anglo-Saxon settlers." :
+                             origin.toLowerCase().includes("arabic") ? "Arabic origin — arrived through trade, mathematics, or the sciences during the medieval period." :
+                             origin.toLowerCase().includes("italian") ? "Italian origin — often related to music, art, architecture, or cuisine." :
+                             origin.toLowerCase().includes("spanish") ? "Spanish origin — typically entered English through exploration, colonization, or cultural exchange in the Americas." :
+                             "This word's etymology reveals its journey across languages and centuries into modern English."}
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Register / Formality */}
+                      <div className="flex gap-3">
+                        <span className="text-violet-500/70 text-sm mt-0.5 shrink-0">Register</span>
+                        <p className="text-sm text-zinc-300 leading-relaxed">
+                          {selectedWord && selectedWord.length >= 10 ? "Formal register — a longer word that carries weight in academic writing, professional communication, and literary prose. Consider shorter alternatives in casual speech." :
+                           selectedWord && selectedWord.length >= 7 ? "Standard register — versatile across both written and spoken English. Appropriate for essays, journalism, and everyday conversation." :
+                           "Informal register — short, punchy, and direct. Ideal for everyday speech and accessible writing. These words form the backbone of English."}
+                        </p>
                       </div>
-                      <div className="bg-zinc-800/60 rounded-lg p-3 text-center border border-zinc-700/40">
-                        <p className="text-2xl font-black text-zinc-200">{entry.meanings.length}</p>
-                        <p className="text-[10px] text-zinc-500 mt-1 uppercase tracking-wider">Forms</p>
-                      </div>
-                      <div className="bg-zinc-800/60 rounded-lg p-3 text-center border border-zinc-700/40">
-                        <p className="text-2xl font-black text-zinc-200">{new Set(selectedWord?.toLowerCase().split("")).size}</p>
-                        <p className="text-[10px] text-zinc-500 mt-1 uppercase tracking-wider">Unique</p>
+
+                      {/* Usage Tip */}
+                      <div className="flex gap-3">
+                        <span className="text-emerald-500/70 text-sm mt-0.5 shrink-0">Tip</span>
+                        <p className="text-sm text-zinc-300 leading-relaxed">
+                          {entry.meanings.length > 1 ? `This word functions as ${entry.meanings.map((m) => m.partOfSpeech === "noun" ? "a noun" : m.partOfSpeech === "verb" ? "a verb" : m.partOfSpeech === "adjective" ? "an adjective" : m.partOfSpeech === "adverb" ? "an adverb" : m.partOfSpeech).join(" and ")} — pay attention to context to determine which meaning is intended. Versatile words like this are prized in concise writing.` :
+                           allSynonyms.length > 3 ? `With ${allSynonyms.length} synonyms available, this word sits in a rich semantic neighborhood. Choose it when you want its specific connotation — no two synonyms mean exactly the same thing.` :
+                           selectedWord && /^[aeiou]/i.test(selectedWord) ? `Remember: use "an" instead of "a" before this word, since it starts with a vowel sound.` :
+                           `A focused word with a clear purpose. When you reach for it, readers will know exactly what you mean.`}
+                        </p>
                       </div>
                     </div>
-                    <p className="mt-3 text-[11px] text-zinc-600 italic text-center">
-                      {selectedWord && /^[aeiou]/i.test(selectedWord) ? `Starts with a vowel — use "an" before it.` :
-                       selectedWord && new Set(selectedWord.toLowerCase()).size === selectedWord.length ? `Every letter in this word is unique — no repeats.` :
-                       `Contains ${selectedWord?.toLowerCase().split("").filter((c) => "aeiou".includes(c)).length} vowels and ${selectedWord?.toLowerCase().split("").filter((c) => /[a-z]/.test(c) && !"aeiou".includes(c)).length} consonants.`}
-                    </p>
                   </div>
                 </div>
               )}
