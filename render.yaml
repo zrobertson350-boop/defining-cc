@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: defining-cc
+    runtime: node
+    repo: https://github.com/zrobertson350-boop/defining-cc
+    branch: master
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
