@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #0c0a09;
+  color: #d6d3d1;
+}
+
+::selection {
+  background: #92400e44;
+  color: #fef3c7;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0c0a09; }
+::-webkit-scrollbar-thumb { background: #292524; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #44403c; }
